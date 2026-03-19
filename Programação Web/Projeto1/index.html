@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro de Pessoas — Sem Módulos</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Cadastro de Pessoas</h1>
+    <div class="header-actions">
+      <label class="switch">
+        <input type="checkbox" id="toggleTema">
+        <span class="slider"></span>
+      </label>
+      <span class="switch-label">Modo Escuro</span>
+      <button id="btnExcluirTodos" class="btn danger">Excluir Todos</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="card form-card">
+      <h2>Nova Pessoa</h2>
+      <form id="formPessoa" autocomplete="off">
+        <input type="hidden" id="indexEditar" value="-1">
+        <div class="field">
+          <label>Nome</label>
+          <input id="nome" required>
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label>Idade</label>
+            <input id="idade" type="number" min="0" required>
+          </div>
+          <div class="field">
+            <label>Altura (m)</label>
+            <input id="altura" type="number" step="0.01" min="0" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Profissão</label>
+          <input id="profissao" required>
+        </div>
+        <div class="btn-group">
+          <button class="btn primary" type="submit">Salvar</button>
+          <button id="btnCarregar" class="btn" type="button">Carregar Primeiro</button>
+          <button id="btnLimpar" class="btn" type="button">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <h2>Registros</h2>
+      <div id="listaPessoas" class="lista"></div>
+      <p id="semRegistros" class="empty">Nenhum registro encontrado.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Projeto Integrador — Versão sem módulos</p>
+  </footer>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- Main (no modules) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
